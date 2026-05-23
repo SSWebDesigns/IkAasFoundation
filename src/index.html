@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IK AAS Foundation</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- STRUCTURAL RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s ease;
+        }
+
+        /* --- UTILITY BAR --- */
+        .top-bar {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 10px 8%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .top-bar .email-link:hover {
+            opacity: 0.7;
+        }
+
+        /* --- BRANDING LOGO & HEADER --- */
+        header {
+            background-color: #ffffff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-box {
+            background-color: #000000;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 4px 10px;
+            letter-spacing: 1px;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-text .main-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        .logo-text .sub-title {
+            font-weight: 500;
+            font-size: 0.65rem;
+            letter-spacing: 2.5px;
+            color: #666666;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+        nav ul a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #000000;
+        }
+        nav ul a:hover {
+            opacity: 0.5;
+        }
+
+        /* --- MODERN HERO SECTION --- */
+        .hero {
+            background-color: #fafafa;
+            padding: 120px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .hero-content {
+            max-width: 750px;
+        }
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 4px 12px;
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+        .outline-text {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #000000;
+        }
+        .hero-description {
+            font-size: 1.2rem;
+            color: #444444;
+            font-weight: 400;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 14px 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-dark {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        .btn-dark:hover {
+            opacity: 0.8;
+        }
+        .btn-large {
+            padding: 18px 46px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- ABOUT EDITORIAL PANEL --- */
+        .main-content {
+            padding: 100px 8%;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+        }
+        .section-title.centered {
+            text-align: center;
+        }
+        .about-text-panel p {
+            font-size: 1.1rem;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+        .highlight-box {
+            font-weight: 700;
+            color: #000000;
+            border-left: 3px solid #000000;
+            padding-left: 15px;
+            margin: 25px 0;
+        }
+        .about-image-panel img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+        .about-image-panel img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* --- STRATEGIC PILLARS GRID --- */
+        .priorities-section {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 100px 8%;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #888888;
+            font-size: 1.1rem;
+            margin-top: -15px;
+            margin-bottom: 60px;
+        }
+        .priorities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .priority-card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .priority-card:hover {
+            transform: translateY(-5px);
+            border-color: #444444;
+        }
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+        .priority-card:hover .card-image img {
+            filter: grayscale(0%);
+        }
+        .card-content {
+            padding: 30px;
+            position: relative;
+        }
+        .card-num {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #222222;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+        .card-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .card-content p {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTACT CONNECT HUB --- */
+        .connect-section {
+            padding: 100px 8%;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .connect-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .connect-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+        .connect-header p {
+            color: #666666;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        .connect-channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .channel-card {
+            background-color: #fafafa;
+            border: 1px solid #eaeaea;
+            padding: 40px 20px;
+        }
+        .channel-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .channel-card h4 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .channel-card p {
+            color: #444444;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .social-mini-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            color: #666666;
+        }
+        .whatsapp-cta-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #000000;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            line-height: 1.5;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #000000;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 16px 40px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .whatsapp-btn:hover {
+            background-color: #333333;
+        }
+
+        /* --- INVERTED BRAND FOOTER --- */
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 60px 8% 30px 8%;
+            border-top: 1px solid #222222;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #111111;
+        }
+        .logo-container.inverted .logo-box {
+            background-color: #ffffff;
+            color: #000000;
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 4px 10px;
+            letter-spacing: 1px;
+        }
+        .logo-container.inverted .logo-text .main-title {
+            color: #ffffff;
+        }
+        .logo-container.inverted .logo-text .sub-title {
+            color: #888888;
+        }
+        .footer-mission {
+            max-width: 450px;
+            text-align: right;
+            font-style: italic;
+            color: #888888;
+            font-size: 0.95rem;
+        }
+        .footer-bottom {
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #555555;
+        }
+
+        /* --- RESPONSIVENESS PATCH --- */
+        @media(max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 15px; }
+            nav ul { gap: 15px; }
+            .hero { padding: 80px 20px; text-align: center; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-buttons { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-image-panel img { height: 320px; }
+            .footer-top { flex-direction: column; gap: 20px; text-align: center; }
+            .footer-mission { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="mailto:ikaasfoundation@yahoo.com" class="email-link">
+            <i class="fa-regular fa-envelope"></i> ikaasfoundation@yahoo.com
+        </a>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-box">IAF</div>
+            <div class="logo-text">
+                <span class="main-title">IK AAS</span>
+                <span class="sub-title">FOUNDATION</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#priorities">Impact</a></li>
+                <li><a href="#connect">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Welcome to IK AAS Foundation</span>
+            <h1>There is always <span class="outline-text">HOPE</span></h1>
+            <p class="hero-description">
+                Our prime purpose is to support individuals and families struggling to make ends meet. Through targeted aid, we deliver essentials that restore dignity and build a foundation for tomorrow.
+            </p>
+            <div class="hero-buttons">
+                <a href="#priorities" class="btn btn-dark btn-large">Our Priorities</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content" id="about">
+        <div class="about-grid">
+            <div class="about-text-panel">
+                <h2 class="section-title">Who We Are</h2>
+                <p>
+                    The IK AAS Foundation is driven by a simple, powerful belief: no one should have to go through life's hardest moments completely alone. We step in right where help is needed most, acting fast to take away the stress of severe financial trouble.
+                </p>
+                <div class="highlight-box">
+                    Today, 50+ families are actively contributing to this cause, and our collective efforts have already helped over 200+ people.
+                </div>
+                <p>
+                    By focusing our support directly on medical needs, kids' education, healthy food, and everyday home items, we do not just provide quick relief—we help build a safe, strong foundation for a better tomorrow.
+                </p>
+            </div>
+            <div class="about-image-panel">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1200&auto=format&fit=crop" alt="Community Support and Care">
+            </div>
+        </div>
+    </main>
+
+    <section class="priorities-section" id="priorities">
+        <div class="container-header">
+            <h2 class="section-title centered">Our Strategic Pillars</h2>
+            <p class="section-subtitle">We manage resources precisely to serve four critical areas of community survival.</p>
+        </div>
+        
+        <div class="priorities-grid">
+            <div class="priority-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=600&auto=format&fit=crop" alt="Medicare Assistance">
+                </div>
+                <div class="card-content">
+                    <span class="card-num">01</span>
+                    <h3>Medicare Assistance</h3>
+                    <p>Alleviating the crippling burden of healthcare costs by funding prescriptions, tests, and medical access.</p>
+                </div>
+            </div>
+            <div class="priority-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600&auto=format&fit=crop" alt="Kids Study">
+                </div>
+                <div class="card-content">
+                    <span class="card-num">02</span>
+                    <h3>Kids' Study</h3>
+                    <p>Securing educational resources, school kits, technology, and learning materials to empower the next generation.</p>
+                </div>
+            </div>
+            <div class="priority-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?q=80&w=600&auto=format&fit=crop" alt="Food Security">
+                </div>
+                <div class="card-content">
+                    <span class="card-num">03</span>
+                    <h3>Food Security</h3>
+                    <p>Providing regular, highly nutritious grocery baskets directly to families experiencing immediate hunger.</p>
+                </div>
+            </div>
+            <div class="priority-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600&auto=format&fit=crop" alt="Everyday Living">
+                </div>
+                <div class="card-content">
+                    <span class="card-num">04</span>
+                    <h3>Everyday Living Items</h3>
+                    <p>Distributing vital domestic items, clean clothing, and home essentials to sustain everyday human comfort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="connect-section" id="connect">
+        <div class="connect-container">
+            <div class="connect-header">
+                <h2>Let's Build Connection</h2>
+                <p>Reach out to partner with us, ask questions, or safely coordinate your direct support contributions.</p>
+            </div>
+            
+            <div class="connect-channels">
+                <div class="channel-card">
+                    <div class="channel-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <h4>Email</h4>
+                    <p>ikaasfoundation@yahoo.com</p>
+                </div>
+                <div class="channel-card">
+                    <div class="channel-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h4>Phone Line</h4>
+                    <p>Ph. 647 303 9189</p>
+                </div>
+                <div class="channel-card">
+                    <div class="channel-icon"><i class="fa-solid fa-share-nodes"></i></div>
+                    <h4>Social Network</h4>
+                    <p>@ikaasfoundation</p>
+                    <div class="social-mini-links">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="whatsapp-cta-text">
+                Want to make a donation, want to know more? Click our WhatsApp button below to learn more.
+            </div>
+            
+            <a href="https://wa.me/16473039189" target="_blank" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> Instant WhatsApp Chat
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="logo-container inverted">
+                <div class="logo-box">IAF</div>
+                <div class="logo-text">
+                    <span class="main-title">IK AAS</span>
+                    <span class="sub-title">FOUNDATION</span>
+                </div>
+            </div>
+            <p class="footer-mission">
+                "Medicare, Kids Study, Food and Everyday living items will be top priority."
+            </p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 IK AAS Foundation. Built with Purpose.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
